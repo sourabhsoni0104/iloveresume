@@ -135,7 +135,7 @@ opportunity offer offers across day-to-day understand like make making want ensu
 
 const words = (value) => (value ?? '').toLowerCase().match(/[\p{L}\p{M}\p{N}][\p{L}\p{M}\p{N}+#./-]*/gu)?.map((w) => w.replace(/[./-]+$/, '')) ?? []
 // Endings go so that service, services and serviced meet; then planning's doubled n goes too.
-const stem = (word) => (/^[a-z]{5,}$/.test(word) ? word.replace(/(ing|ed|es|(?<!s)s|e)$/, '').replace(/([bdgkmnprt])\1$/, '$1') : word)
+const stem = (word) => (/^[a-z]{5,}$/.test(word) ? word.replace(/(ing|ed|es|([^s])s|e)$/, '$2').replace(/([bdgkmnprt])\1$/, '$1') : word)
 
 export function resumeText(resume) {
   const parts = [resume.personal_info.profession, resume.professional_summary, ...resume.skills]
