@@ -1,0 +1,53 @@
+/* The printed page: 210 mm wide, sized in points so the PDF matches the screen. */
+.resume { width: 210mm; min-height: 297mm; background: #fff; color: #23252b; font-size: 10.5pt; line-height: 1.42; padding: 16mm 17mm; overflow-wrap: anywhere; text-align: left; font-weight: 400; }
+.resume h1 { font-size: 27pt; line-height: 1.08; font-weight: 700; }
+.resume h2 { font-size: 13pt; font-weight: 700; color: var(--accent); margin: 0 0 2.4mm; break-after: avoid; }
+.resume h3 { font-size: 11.5pt; font-weight: 650; line-height: 1.3; }
+.resume section { margin-top: 6.5mm; }
+.resume article { break-inside: avoid; }
+.resume article + article { margin-top: 4mm; }
+.resume ul { padding-left: 4.4mm; list-style: disc; }
+.resume ul li { margin-top: .5mm; }
+.resume a { color: inherit; text-decoration: none; }
+.resume a:hover { text-decoration: underline; }
+.r-line { display: flex; justify-content: space-between; gap: 6mm; align-items: baseline; }
+.r-when { flex: none; max-width: 45%; font-size: 9.5pt; color: #5a5e69; text-align: right; }
+.r-place { color: var(--accent); margin-bottom: .8mm; }
+.r-job { font-size: 13pt; margin-top: 1mm; }
+.resume .r-contact, .resume .r-skills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; }
+.r-contact { gap: .8mm 6mm; margin-top: 3mm; }
+.r-skills { gap: 1mm 0; }
+.r-skills li:not(:last-child)::after { content: ","; margin-right: 1.4mm; }
+.resume .r-contact li, .resume .r-skills li { margin: 0; }
+
+.r-classic header { text-align: center; border-bottom: .6mm solid var(--accent); padding-bottom: 5mm; }
+.r-classic h1 { color: var(--accent); }
+.r-classic .r-contact { justify-content: center; }
+.r-classic .r-place { color: inherit; font-style: italic; }
+
+.r-modern { padding: 0; }
+.r-modern header { background: var(--accent); color: #fff; padding: 15mm 17mm 11mm; }
+.r-modern .r-split { padding: 1.5mm 17mm 14mm; }
+.r-split { display: grid; grid-template-columns: minmax(0, 1fr) 50mm; gap: 11mm; }
+.r-split aside .r-line { display: block; }
+.r-split aside .r-when { display: block; max-width: none; text-align: left; }
+.r-split aside .r-skills { display: block; }
+.r-split aside .r-skills li::after { content: none; }
+
+.r-minimal { padding: 22mm 26mm; }
+.r-minimal h1 { font-weight: 400; font-size: 30pt; }
+.r-minimal section { margin-top: 9mm; }
+.r-minimal .r-place { color: #5a5e69; }
+
+.r-minimal-image .r-split { grid-template-columns: 50mm minmax(0, 1fr); }
+.r-minimal-image aside { grid-column: 1; grid-row: 1; border-right: .3mm solid #c9ccd4; padding-right: 8mm; }
+.r-minimal-image main { grid-column: 2; grid-row: 1; }
+.r-minimal-image header { display: flex; align-items: center; gap: 11mm; }
+.r-minimal-image header img { width: 36mm; height: 36mm; object-fit: cover; border-radius: 50%; margin: 0 7mm; }
+.r-minimal-image .r-contact { display: block; margin: 0; }
+
+@media print {
+  .resume { min-height: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@page { size: A4; margin: 12mm 0; }
+@page :first { margin-top: 0; }
