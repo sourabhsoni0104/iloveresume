@@ -72,3 +72,9 @@ test('moving past either end changes nothing', () => {
   assert.equal(move(list, 0, -1), list)
   assert.equal(move(list, 2, 1), list)
 })
+
+test('job match treats plurals and verb endings as the same word', () => {
+  const mine = normalize({ skills: ['customer service', 'database', 'manage', 'process', 'plan', 'analysis'] })
+  assert.deepEqual(compareWithJob(mine, 'services databases managed processes planning analysis').missing, [])
+  assert.deepEqual(compareWithJob(mine, 'forklift').missing, ['forklift'])
+})

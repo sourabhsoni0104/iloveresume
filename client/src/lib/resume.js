@@ -134,7 +134,8 @@ will willing with within without work working would year years you your ability 
 opportunity offer offers across day-to-day understand like make making want ensure support key fast paced wanted daily weekly plus must-have nice full-time part-time join joining`.split(/\s+/))
 
 const words = (value) => (value ?? '').toLowerCase().match(/[\p{L}\p{M}\p{N}][\p{L}\p{M}\p{N}+#./-]*/gu)?.map((w) => w.replace(/[./-]+$/, '')) ?? []
-const stem = (word) => (/^[a-z]{5,}$/.test(word) ? word.replace(/(ing|ed|es|s)$/, '') : word)
+// Endings go so that service, services and serviced meet; then planning's doubled n goes too.
+const stem = (word) => (/^[a-z]{5,}$/.test(word) ? word.replace(/(ing|ed|es|(?<!s)s|e)$/, '').replace(/([bdgkmnprt])\1$/, '$1') : word)
 
 export function resumeText(resume) {
   const parts = [resume.personal_info.profession, resume.professional_summary, ...resume.skills]
