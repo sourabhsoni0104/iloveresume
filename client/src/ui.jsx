@@ -13,6 +13,7 @@ export function Sheet({ data, crop = false, onPages }) {
   const [height, setHeight] = useState(PAGE_HEIGHT)
   useEffect(() => {
     const measure = () => {
+      if (!frame.current || !page.current) return // the page can close before the observer does
       setScale(frame.current.clientWidth / PAGE_WIDTH)
       setHeight(page.current.offsetHeight)
     }
